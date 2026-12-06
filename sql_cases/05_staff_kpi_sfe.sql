@@ -15,7 +15,7 @@ RankedStaff AS (
         store_id,
         staff_id,
         ordr_num,
-        ROW_NUMBER() OVER (PARTITION BY store_id ORDER BY ordr_num DESC) AS row_num
+        ROW_NUMBER() OVER (PARTITION BY store_id ORDER BY order_num DESC) AS row_num
     FROM OrderQty
 )
 SELECT
