@@ -6,7 +6,7 @@ WITH OrderQty AS (
     SELECT
         store_id,
         staff_id,
-        COUNT(order_id) AS ordr_num
+        COUNT(order_id) AS order_num
     FROM [BikeStore].[sales].[orders]
     GROUP BY store_id, staff_id
 ),
@@ -21,6 +21,6 @@ RankedStaff AS (
 SELECT
     store_id,
     staff_id,
-    ordr_num
+    order_num
 FROM RankedStaff
 WHERE row_num <= 3;
